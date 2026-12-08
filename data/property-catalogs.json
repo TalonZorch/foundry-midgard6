@@ -1,0 +1,271 @@
+{
+ "weapon": [
+  {
+   "_id": "m6weapon00000000",
+   "name": "Bastardwaffe",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "320"
+   }
+  },
+  {
+   "_id": "m6weapon00000001",
+   "name": "Deckung",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "320"
+   }
+  },
+  {
+   "_id": "m6weapon00000002",
+   "name": "Durchdringend",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": true,
+    "propertyValueLabel": "Schutzpunkte",
+    "page": "320",
+    "weaponEffect": "penetration"
+   }
+  },
+  {
+   "_id": "m6weapon00000003",
+   "name": "Entwaffnend",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "320"
+   }
+  },
+  {
+   "_id": "m6weapon00000004",
+   "name": "Festhalten",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "320"
+   }
+  },
+  {
+   "_id": "m6weapon00000005",
+   "name": "Fragil",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "320"
+   }
+  },
+  {
+   "_id": "m6weapon00000006",
+   "name": "Lang",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000007",
+   "name": "Magisch",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000008",
+   "name": "Nachladen",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000009",
+   "name": "Parierwaffe",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000010",
+   "name": "Reiterwaffe",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000011",
+   "name": "Schwer",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321",
+    "weaponEffect": "heavy"
+   }
+  },
+  {
+   "_id": "m6weapon00000012",
+   "name": "Schild umgehen",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000013",
+   "name": "Verborgen",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000014",
+   "name": "Zweihändig",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000015",
+   "name": "Gehärtet",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000016",
+   "name": "Präzise",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": true,
+    "propertyValueLabel": "Schaden",
+    "page": "321",
+    "weaponEffect": "damage"
+   }
+  },
+  {
+   "_id": "m6weapon00000017",
+   "name": "Prunkvoll",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": false,
+    "propertyValueLabel": "",
+    "page": "321"
+   }
+  },
+  {
+   "_id": "m6weapon00000018",
+   "name": "Scharf",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": true,
+    "propertyValueLabel": "Schaden",
+    "page": "321",
+    "weaponEffect": "damage"
+   }
+  },
+  {
+   "_id": "m6weapon00000019",
+   "name": "Verheerend",
+   "type": "property",
+   "system": {
+    "propertyTarget": "weapon",
+    "propertyHasValue": true,
+    "propertyValueLabel": "Schaden",
+    "page": "321",
+    "weaponEffect": "damage"
+   }
+  }
+ ],
+ "armor": [
+  {
+   "_id": "m6armor000000000",
+   "name": "Beweglichkeit",
+   "type": "property",
+   "system": {
+    "propertyTarget": "armor",
+    "penaltySkill": "agility",
+    "page": "328"
+   }
+  },
+  {
+   "_id": "m6armor000000001",
+   "name": "Heimlichkeit",
+   "type": "property",
+   "system": {
+    "propertyTarget": "armor",
+    "penaltySkill": "stealth",
+    "page": "328"
+   }
+  },
+  {
+   "_id": "m6armor000000002",
+   "name": "Wahrnehmung",
+   "type": "property",
+   "system": {
+    "propertyTarget": "armor",
+    "penaltySkill": "perception",
+    "page": "328"
+   }
+  },
+  {
+   "_id": "m6armor000000003",
+   "name": "Zaubern",
+   "type": "property",
+   "system": {
+    "propertyTarget": "armor",
+    "penaltySkill": "spellcasting",
+    "page": "328"
+   }
+  }
+ ]
+}
