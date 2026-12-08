@@ -1,0 +1,370 @@
+/* Midgard 6 – Gestaltung nach Entwurf A („veredelter Druckbogen“) mit umschaltbarem Nachtmodus.
+   Farben nur über Variablen. Hell ist der Standard; body.m6-night oder body.m6-auto.theme-dark
+   schalten auf Nacht. Ursprungssymbole sind bereitgestelltes Drittmaterial; siehe assets/icons/NOTICE.md. */
+
+@font-face {font-family:'M6 Lora';src:url('../assets/fonts/lora.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face {font-family:'M6 Lora';src:url('../assets/fonts/lora-italic.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face {font-family:'M6 Sans';src:url('../assets/fonts/source-sans-3.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+
+body {
+  --m6-serif:'M6 Lora',Georgia,serif; --m6-sans:'M6 Sans','Source Sans 3',system-ui,sans-serif;
+  --m6-paper:#ffffff; --m6-paper-glow:#ffffff; --m6-panel:#faf6f1; --m6-panel-2:#f4e8dd; --m6-ink:#2b2622; --m6-muted:#6f645b;
+  --m6-line:#e6dcd2; --m6-field:#ffffff; --m6-field-line:#d8d1ca; --m6-accent:#a24f1d; --m6-accent-strong:#8c4318; --m6-accent-soft:#e3b99a;
+  --m6-accent-fill:#f6eee7; --m6-on-accent:#ffffff; --m6-teal:#4c6763; --m6-teal-soft:#c8d3d1; --m6-teal-fill:#f2f6f5;
+  --m6-npc-side:#2f4a47; --m6-npc-side-ink:#eef3f2; --m6-npc-side-muted:#a9c4bf;
+  --m6-good:#2f6b3c; --m6-good-fill:#edf8ef; --m6-bad:#9a2a22; --m6-bad-fill:#fff0f0; --m6-warn:#6b5414; --m6-warn-fill:#fff7dd;
+  --m6-glow:none; --m6-diamond:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5z' fill='%23a24f1d'/%3E%3C/svg%3E");
+}
+body.m6-night, body.m6-auto.theme-dark {
+  --m6-paper:#161f1f; --m6-paper-glow:#22393a; --m6-panel:#1c2726; --m6-panel-2:#1f1a16; --m6-ink:#ece4d8; --m6-muted:#a3b8b4;
+  --m6-line:#2f4441; --m6-field:#111918; --m6-field-line:#3b5652; --m6-accent:#e39a63; --m6-accent-strong:#f0b183; --m6-accent-soft:#6e4528;
+  --m6-accent-fill:#2a2019; --m6-on-accent:#161f1f; --m6-teal:#7fd1c4; --m6-teal-soft:#33504c; --m6-teal-fill:#172221;
+  --m6-npc-side:#0f1615; --m6-npc-side-ink:#ece4d8; --m6-npc-side-muted:#93aaa6;
+  --m6-good:#8fd49c; --m6-good-fill:#16271b; --m6-bad:#f19b8f; --m6-bad-fill:#2c1715; --m6-warn:#e9c97a; --m6-warn-fill:#2a2412;
+  --m6-glow:0 0 10px rgba(227,154,99,.45); --m6-diamond:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5z' fill='%23e39a63'/%3E%3C/svg%3E");
+}
+
+/* ---------- Grundgerüst (Figuren- und Gegenstandsbögen) ---------- */
+.m6-sheet {color:var(--m6-ink);font:14px/1.45 var(--m6-sans);color-scheme:light}
+body.m6-night .m6-sheet, body.m6-auto.theme-dark .m6-sheet {color-scheme:dark}
+.m6-sheet .window-content {padding:0;background:radial-gradient(ellipse at 90% 0%,var(--m6-paper-glow) 0%,var(--m6-paper) 55%);color:var(--m6-ink);overflow:hidden}
+.m6-root {display:flex;flex-direction:column;min-height:0;height:100%;width:100%}
+.m6-body {overflow-y:auto;flex:1;min-height:0;padding:16px 22px 22px;container-type:inline-size;container-name:m6-bogen}
+
+.m6-header {position:relative;display:flex;gap:18px;align-items:center;padding:24px 24px 16px;border-bottom:2px solid var(--m6-accent);color:var(--m6-ink)}
+.m6-portrait {flex:none;width:86px;height:86px;border-radius:50%;padding:4px;border:3px solid var(--m6-accent);box-shadow:0 0 0 4px var(--m6-paper),0 0 0 5px var(--m6-accent-soft),var(--m6-glow);background:var(--m6-accent-fill)}
+.m6-portrait img {display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:50%;cursor:pointer}
+.m6-title {flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.m6-eyebrow {display:flex;align-items:center;gap:10px;font:600 10px var(--m6-sans);letter-spacing:.22em;color:var(--m6-accent)}
+.m6-eyebrow::after {content:'';width:110px;height:10px;background:var(--m6-diamond) right center/8px 8px no-repeat,linear-gradient(var(--m6-accent-soft),var(--m6-accent-soft)) left center/calc(100% - 10px) 1px no-repeat}
+.m6-sheet .m6-header input.m6-name {font:700 28px/1.15 var(--m6-serif);height:42px;color:var(--m6-ink);background:transparent;border:0;border-bottom:1px solid var(--m6-field-line);border-radius:0;box-shadow:none;padding:0}
+.m6-subtitle {font:italic 14px var(--m6-serif);color:var(--m6-muted)}
+
+/* Grad als Raute */
+.m6-grade {flex:none;width:66px;height:66px;margin:14px 10px 0 6px;transform:rotate(45deg);border:2px solid var(--m6-accent);background:var(--m6-field);display:flex;align-items:center;justify-content:center;box-shadow:var(--m6-glow)}
+.m6-grade-inner {transform:rotate(-45deg);display:flex;flex-direction:column;align-items:center;font:600 9px var(--m6-sans);letter-spacing:.15em;color:var(--m6-muted);text-transform:uppercase}
+.m6-sheet .m6-grade input.m6-small {width:44px;height:28px;min-height:0;padding:0;border:0;background:transparent;text-align:center;font:700 24px/1 var(--m6-serif);color:var(--m6-accent)}
+
+/* Umschalter Hell / Nacht / Auto */
+.m6-theme-toggle {position:absolute;top:8px;right:14px;display:flex;border:1px solid var(--m6-accent-soft);border-radius:999px;overflow:hidden;z-index:1}
+.m6-root .m6-theme-toggle button {display:flex;align-items:center;gap:4px;min-height:0;height:auto;padding:3px 9px;border:0;border-radius:0;background:transparent;color:var(--m6-muted);font:600 11px var(--m6-sans)}
+.m6-root .m6-theme-toggle button svg {width:13px;height:13px}
+.m6-root .m6-theme-toggle button.active {background:var(--m6-accent);color:var(--m6-on-accent)}
+.m6-root .m6-theme-toggle button:hover:not(.active) {background:var(--m6-accent-fill);color:var(--m6-accent)}
+
+/* Identität (Spezies, Kultur …) als beschriftete Linien wie auf dem Druckbogen */
+.m6-identity {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;padding:8px 24px 12px}
+.m6-identity label {display:flex;align-items:baseline;gap:8px;font:400 12px var(--m6-sans);color:var(--m6-muted)}
+.m6-sheet .m6-identity input:not([type=checkbox]) {min-width:0;min-height:24px;height:24px;border:0;border-bottom:1px solid var(--m6-field-line);border-radius:0;background:transparent;color:var(--m6-ink);font:14px var(--m6-sans)}
+
+/* Reiter */
+.m6-nav {display:flex;justify-content:center;gap:34px;padding:6px 22px 0;border-bottom:1px solid var(--m6-line)}
+.m6-root .m6-nav button {flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--m6-muted);font:600 14px var(--m6-serif);padding:6px 6px 8px}
+.m6-root .m6-nav button.active {color:var(--m6-accent);border-bottom-color:var(--m6-accent);background:transparent}
+.m6-root .m6-nav button.active::before {content:'◆ ';font-size:10px;vertical-align:2px}
+
+/* Knöpfe */
+.m6-root button {min-height:30px;height:auto;background:var(--m6-field);color:var(--m6-accent);border:1px solid var(--m6-accent-soft);border-radius:4px;box-shadow:none;cursor:pointer;font:600 12px/1.35 var(--m6-sans);padding:5px 10px}
+.m6-root button:hover {background:var(--m6-accent-fill);border-color:var(--m6-accent);color:var(--m6-accent-strong)}
+.m6-root button:focus-visible {outline:2px solid var(--m6-accent);outline-offset:2px}
+.m6-root button:disabled {opacity:.55;cursor:default}
+.m6-root button.m6-primary {background:var(--m6-accent);border-color:var(--m6-accent);color:var(--m6-on-accent)}
+.m6-root button.m6-primary:hover {background:var(--m6-accent-strong);border-color:var(--m6-accent-strong);color:var(--m6-on-accent)}
+
+/* Karten und Überschriften mit Kupferlinie und Raute */
+.m6-card {background:var(--m6-panel);border:1px solid var(--m6-line);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.m6-sheet h2:not(:is(.editor-content,.m6-enriched) h2) {display:flex;align-items:center;gap:10px;font:700 17px/1.2 var(--m6-serif);color:var(--m6-accent);text-transform:uppercase;letter-spacing:.04em;border:0;margin:0 0 10px;overflow-wrap:anywhere}
+.m6-sheet h2:not(:is(.editor-content,.m6-enriched) h2)::after {content:'';flex:1;min-width:24px;height:10px;background:var(--m6-diamond) right center/8px 8px no-repeat,linear-gradient(var(--m6-accent-soft),var(--m6-accent-soft)) left center/calc(100% - 10px) 1px no-repeat}
+.m6-section-title {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.m6-section-title h2 {flex:1;margin:0}
+.m6-icon {display:inline-flex;width:17px;height:17px}.m6-icon svg {width:100%;height:100%}
+
+/* Felder */
+.m6-sheet input:not([type=checkbox]),.m6-sheet select,.m6-sheet textarea {background:var(--m6-field);color:var(--m6-ink);border:1px solid var(--m6-field-line);border-radius:4px;box-shadow:none;min-height:30px;width:100%}
+.m6-sheet input:focus,.m6-sheet textarea:focus,.m6-sheet select:focus {outline:2px solid var(--m6-accent);outline-offset:1px}
+.m6-sheet textarea {resize:vertical;padding:8px;font:14px/1.5 var(--m6-sans)}
+.m6-sheet input[type=checkbox] {accent-color:var(--m6-accent)}
+.m6-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m6-fields label {display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--m6-muted)}
+.m6-fields .m6-checkbox {flex-direction:row;align-items:center}
+.m6-inline {display:flex;gap:8px;align-items:center;margin-bottom:10px}.m6-inline input {text-align:center}
+.m6-hint,.m6-empty {color:var(--m6-muted);font-size:12px}
+.m6-hint {font-style:italic;font-family:var(--m6-serif)}
+.m6-card summary {cursor:pointer;font-size:12px;color:var(--m6-muted)}
+.m6-status {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.m6-status:empty {display:none}
+.m6-badge {padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.m6-badge.danger {background:var(--m6-bad-fill);color:var(--m6-bad);border:1px solid var(--m6-bad)}
+
+/* Listen */
+.m6-item {display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--m6-line)}
+.m6-item>div:first-child {min-width:0;flex:1}
+.m6-item small {display:block;color:var(--m6-muted);padding-top:2px;overflow-wrap:anywhere}
+.m6-root .m6-item .m6-item-name {border:0;padding:0;background:transparent;text-align:left;font:600 14px var(--m6-serif);color:var(--m6-ink);overflow-wrap:anywhere}
+.m6-root .m6-item .m6-item-name:hover {color:var(--m6-accent);background:transparent}
+.m6-item-actions {display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.m6-item-actions button {padding:4px 9px;font-size:11px}
+.m6-equipment-card {background:var(--m6-panel-2);border-color:var(--m6-accent-soft)}
+.m6-footer {font-size:10px;color:var(--m6-muted);text-align:center;border-top:1px solid var(--m6-line);margin-top:12px;padding-top:10px}
+.m6-damage-button {margin-bottom:12px;width:100%}
+
+/* ---------- Spielwerte der Spielfigur ---------- */
+.m6-traits {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m6-traits .m6-card {background:transparent;border:0;border-top:2px solid var(--m6-accent);border-radius:0;padding:8px 2px 4px}
+.m6-traits .m6-card:nth-child(2) {border-top-color:var(--m6-teal)}
+.m6-traits .m6-card:nth-child(2) h2 {color:var(--m6-teal)}
+.m6-traits .m6-card h2::after {display:none}
+.m6-traits .m6-item {border-top:0;padding:4px 0}
+.m6-traits .m6-empty {margin:2px 0}
+.m6-character-grid {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.m6-skills-column,.m6-combat-column {min-width:0}
+.m6-skills-card {background:transparent;border:0;padding:4px 0}
+.m6-skill-head {display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.m6-skill-head h2 {flex:1;margin:0}
+.m6-skill-head>span {display:flex;align-items:center;gap:5px;font:600 12px var(--m6-serif);color:var(--m6-muted);flex-wrap:wrap;justify-content:flex-end}
+.m6-root .m6-skill-head>span>button {padding:2px 10px;min-height:24px;border-radius:999px}
+.m6-skill-groups {display:flex;flex-direction:column;gap:12px}
+.m6-skill-group {min-width:0}
+.m6-skill-group h3 {display:flex;align-items:center;gap:8px;font:600 13px var(--m6-serif);color:var(--m6-muted);border:0;margin:0 0 4px;padding:0}
+.m6-group-icon {display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--m6-accent);box-shadow:var(--m6-glow)}
+.m6-group-icon img {width:17px;height:17px;border:0;object-fit:contain;filter:brightness(0) invert(1)}
+body.m6-night .m6-group-icon img, body.m6-auto.theme-dark .m6-group-icon img {filter:brightness(0) invert(.1)}
+.m6-skills {display:flex;flex-direction:column;gap:3px}
+.m6-skill {display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.05fr);gap:6px;align-items:start;min-height:30px}
+.m6-root .m6-skill>button {border:0;background:transparent;text-align:left;justify-content:flex-start;padding:4px 0;font:500 14px var(--m6-sans);color:var(--m6-ink);white-space:normal}
+.m6-root .m6-skill>button:hover {color:var(--m6-accent);background:transparent}
+.m6-sheet .m6-skill>input {width:44px;max-width:44px;min-height:28px;height:28px;text-align:center;font:700 16px var(--m6-serif)}
+.m6-specializations {min-width:0;display:flex;flex-direction:column;gap:3px}
+.m6-root .m6-specializations button {border-radius:999px;background:var(--m6-accent-fill);border-color:var(--m6-accent-soft);color:var(--m6-ink);font:12px/1.25 var(--m6-sans);padding:3px 10px;text-align:left;overflow-wrap:anywhere}
+.m6-specializations button span {font-weight:700;color:var(--m6-accent)}
+.m6-root .m6-specializations button.m6-add-specialization {min-height:24px;background:transparent;border:1px dashed var(--m6-field-line);color:var(--m6-muted);font-size:11px;font-weight:400}
+
+/* Resistenzen als Medaillons */
+.m6-resistances {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m6-resistance {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.m6-root .m6-resistance>button {display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;padding:2px;color:var(--m6-muted);font:400 12px var(--m6-sans)}
+.m6-root .m6-resistance>button:hover {background:transparent;color:var(--m6-accent)}
+.m6-medallion {display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;border:2px solid var(--m6-accent);background:var(--m6-field);color:var(--m6-accent);box-shadow:var(--m6-glow);transition:transform .15s}
+.m6-resistance>button:hover .m6-medallion {transform:scale(1.06)}
+.m6-medallion svg {width:25px;height:25px}
+.m6-sheet .m6-resistance input {width:56px;text-align:center;font:700 20px var(--m6-serif);min-height:34px;height:34px}
+
+/* LP / AP mit Balken */
+.m6-resources {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m6-resources--three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.m6-resource {padding:10px 12px;border-color:var(--m6-accent-soft);background:var(--m6-accent-fill)}
+.m6-resource h2 {font-size:15px;gap:6px;margin-bottom:6px}
+.m6-resource h2::after {display:none}
+.m6-resource--ap {border-color:var(--m6-teal-soft);background:var(--m6-teal-fill)}
+.m6-resource--ap h2 {color:var(--m6-teal)}
+.m6-resource--armor {border-color:var(--m6-line);background:var(--m6-panel)}
+.m6-resource--armor h2 {color:var(--m6-muted)}
+.m6-armor-value {font:700 28px/1.2 var(--m6-serif)}
+.m6-pool {display:flex;gap:6px;align-items:center}
+.m6-sheet .m6-pool input {min-width:0;height:40px;text-align:center;font:700 24px var(--m6-serif)}
+.m6-bar {height:6px;margin-top:8px;border-radius:3px;background:var(--m6-line);overflow:hidden}
+.m6-bar span {display:block;height:100%;border-radius:3px;background:var(--m6-accent);box-shadow:var(--m6-glow)}
+.m6-resource--ap .m6-bar span {background:var(--m6-teal)}
+
+/* Schicksalsmünzen als Münzen */
+.m6-coin-card {border-color:var(--m6-accent-soft)}
+.m6-coins {display:flex;flex-wrap:wrap;gap:5px;min-height:26px;margin-bottom:8px}
+.m6-coin {width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0c49b,#b8622a 70%);border:1px solid #8f4a1d;box-shadow:var(--m6-glow)}
+.m6-coin--empty {background:transparent;border:1px dashed var(--m6-accent-soft);box-shadow:none}
+.m6-coin-more {font:700 16px var(--m6-serif);color:var(--m6-accent)}
+.m6-coin-start {display:flex;align-items:center;gap:6px;font-size:12px;color:var(--m6-muted);margin-bottom:6px}
+.m6-sheet .m6-coin-start input {width:56px;min-height:26px;height:26px;text-align:center}
+.m6-coin-card>button {width:100%}
+
+/* Verwaltung (Zustände, Konzentration) */
+.m6-management {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;border-top:2px solid var(--m6-accent);padding-top:12px;margin-top:6px}
+.m6-management .m6-section-title {flex-wrap:wrap}
+.m6-carrying {margin-top:10px}
+
+/* ---------- Nebenfigur: Bestiarium-Karte ---------- */
+.m6-npc-grid {display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:16px;align-items:start}
+.m6-npc-side {background:var(--m6-npc-side);border-color:var(--m6-accent);color:var(--m6-npc-side-ink);display:flex;flex-direction:column;gap:10px;padding:16px}
+.m6-npc-side .m6-fields label,.m6-npc-side .m6-hint {color:var(--m6-npc-side-muted)}
+.m6-npc-label {font:600 10px var(--m6-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--m6-npc-side-muted);text-align:center}
+.m6-pips {display:flex;justify-content:center;gap:9px;padding:6px 0}
+.m6-pip {width:13px;height:13px;transform:rotate(45deg);border:1px solid var(--m6-npc-side-muted)}
+.m6-pip.filled {background:#e39a63;border-color:#e39a63;box-shadow:0 0 6px rgba(227,154,99,.55)}
+.m6-npc-tiers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.m6-root .m6-npc-tiers button {display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;background:transparent;border-color:#e39a63;color:#f0b183;font:700 15px var(--m6-sans)}
+.m6-root .m6-npc-tiers button small {font-weight:400;font-size:10px}
+.m6-root .m6-npc-tiers button.m6-primary {background:#e39a63;color:#1b2322}
+.m6-root .m6-npc-tiers button:hover {background:rgba(227,154,99,.18)}
+.m6-root .m6-npc-tiers button.m6-primary:hover {background:#f0b183}
+.m6-npc-side input:not([type=checkbox]) {background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.18);color:var(--m6-npc-side-ink)}
+.m6-root .m6-npc-side :is(>button,.m6-npc-details button) {background:transparent;border-color:rgba(255,255,255,.3);color:var(--m6-npc-side-ink)}
+.m6-root .m6-npc-side :is(>button,.m6-npc-details button):hover {border-color:#e39a63;color:#f0b183;background:transparent}
+.m6-npc-flags {display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--m6-npc-side-muted)}
+.m6-npc-flags .m6-checkbox {display:flex;align-items:center;gap:6px}
+.m6-npc-side .m6-npc-details summary {color:var(--m6-npc-side-muted)}
+.m6-npc-details[open] summary {margin-bottom:6px}
+.m6-npc-details button {width:100%}
+.m6-resource-note {display:block;font-size:11px;color:var(--m6-muted)}
+.m6-npc-main {min-width:0}
+.m6-npc-main .m6-resources {margin-bottom:12px}
+
+/* ---------- Gegenstandsbögen ---------- */
+.m6-property-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--m6-line)}
+.m6-property-check {display:flex;align-items:center;gap:9px;flex:1;min-width:150px}
+.m6-property-check input {flex:none}
+.m6-property-value {display:flex;align-items:center;gap:6px;font-size:11px;color:var(--m6-muted)}
+.m6-sheet .m6-property-value input {width:55px;text-align:center}
+.m6-root .m6-property-link {font-size:11px;border:0;background:transparent;text-decoration:underline;padding:4px;color:var(--m6-accent)}
+.m6-property-source {display:block;font-size:10px;color:var(--m6-muted);font-weight:400}
+.m6-origins {grid-column:1/-1;border:1px solid var(--m6-line);border-radius:6px;padding:10px;margin:0;min-width:0}
+.m6-origin-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.m6-fields .m6-origin-options label {align-items:center;gap:5px;text-align:center}
+.m6-origin-options small {font-size:10px;overflow-wrap:anywhere}
+.m6-origin-options img.m6-origin-image {display:block;flex:none;width:48px;height:48px;background:#fff;border:0;border-radius:50%;object-fit:contain;padding:2px}
+.m6-origin-options label:has(input:checked) img.m6-origin-image {outline:2px solid var(--m6-accent);outline-offset:2px}
+.m6-duration-fields {display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;grid-column:1/-1}
+.m6-effect-row {padding:12px 0;margin-top:10px;border-top:1px solid var(--m6-line)}
+
+/* ---------- Würfeldialog ---------- */
+.m6-roll-dialog {min-width:min(360px,95vw);max-width:95vw}
+.m6-roll-dialog .window-content {min-height:0;overflow:hidden}
+.m6-roll-dialog .m6-roll-form {max-height:65vh;overflow-y:auto;padding:2px 5px 2px 0;font-size:13px;line-height:1.4}
+.m6-roll-dialog .m6-roll-form p {margin:5px 0 8px;line-height:1.4}
+.m6-roll-dialog .m6-roll-form .form-group {display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,1.4fr);align-items:center;gap:10px;margin:7px 0}
+.m6-roll-dialog .m6-roll-form .form-group>label {white-space:normal;line-height:1.3}
+.m6-roll-dialog .m6-roll-form .form-group>input,.m6-roll-dialog .m6-roll-form .form-group>select {width:100%;min-width:0}
+.m6-roll-dialog .m6-roll-form>label {display:block;margin:7px 0}
+.m6-roll-dialog .dialog-buttons {flex:none}
+
+/* ---------- Chatkarten (folgen ebenfalls Hell/Nacht) ---------- */
+.m6-roll>strong,.m6-damage-card>strong,.m6-spell-result>strong,.m6-extended>strong,.m6-fate-audit>strong {font-family:var(--m6-serif)}
+.m6-roll>p {font-weight:700}
+.m6-result {display:block;margin:8px 0;padding:7px 10px;border:1px solid;border-left-width:4px;border-radius:4px;font:700 14px/1.4 var(--m6-serif)}
+.m6-result--success {color:var(--m6-good);background:var(--m6-good-fill);border-color:var(--m6-good)}
+.m6-result--failure {color:var(--m6-bad);background:var(--m6-bad-fill);border-color:var(--m6-bad)}
+.m6-result--neutral {color:var(--m6-warn);background:var(--m6-warn-fill);border-color:var(--m6-warn)}
+.m6-result--critical {letter-spacing:.035em;text-transform:uppercase}
+.m6-damage-actions,.m6-combat-actions {margin-top:8px;padding-top:6px;border-top:1px solid var(--m6-accent-soft)}
+.m6-damage-actions button,.m6-combat-actions button {width:100%;cursor:pointer}
+.m6-combat-actions p {font-size:12px}
+.m6-fate-actions,.m6-spell-actions,.m6-extended-state {margin-top:8px;padding:9px;background:var(--m6-panel);color:var(--m6-ink);border:1px solid var(--m6-accent-soft);border-radius:6px;font:12px/1.45 var(--m6-sans)}
+.m6-fate-actions p,.m6-spell-actions p,.m6-extended-state p {color:var(--m6-ink);margin:5px 0}
+.m6-fate-actions button,.m6-spell-actions button,.m6-extended-state button,.m6-damage-actions button,.m6-combat-actions button {height:auto;min-height:30px;width:100%;margin:4px 0;padding:5px 8px;background:var(--m6-field);color:var(--m6-accent);border:1px solid var(--m6-accent-soft);border-radius:999px;white-space:normal;font:600 12px/1.35 var(--m6-sans)}
+.m6-fate-actions button:hover,.m6-spell-actions button:hover,.m6-extended-state button:hover,.m6-damage-actions button:hover,.m6-combat-actions button:hover {background:var(--m6-accent-fill);border-color:var(--m6-accent)}
+.m6-fate-actions button:disabled,.m6-spell-actions button:disabled,.m6-extended-state button:disabled {opacity:.6}
+.m6-extended-phases {margin:4px 0 6px;padding-left:18px}
+.m6-extended-result {font-family:var(--m6-serif);color:var(--m6-accent)}
+
+/* Kampftracker-Panel */
+.m6-turn-panel {max-height:42vh;overflow-y:auto;flex-shrink:0;box-sizing:border-box;padding:10px;border-top:2px solid var(--m6-accent);background:var(--m6-panel);color:var(--m6-ink);font:13px/1.45 var(--m6-sans);text-shadow:none}
+.m6-turn-panel p,.m6-turn-panel strong {color:var(--m6-ink);text-shadow:none}
+.m6-turn-panel>strong {display:block;margin-bottom:7px;font:700 14px var(--m6-serif);color:var(--m6-accent)}
+.m6-turn-panel p {margin:6px 0;line-height:1.45}
+.m6-turn-panel .m6-turn-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:10px 0;border-top:1px solid var(--m6-line)}
+.m6-turn-panel .m6-turn-row>p {grid-column:1/-1;font-weight:600}
+.m6-turn-panel button {height:auto;min-height:32px;width:100%;margin:0;padding:5px 7px;background:var(--m6-field);color:var(--m6-accent);border:1px solid var(--m6-accent-soft);border-radius:4px;font:600 12px/1.35 var(--m6-sans);white-space:normal;text-shadow:none;box-shadow:none}
+.m6-turn-panel>button {margin-bottom:7px}
+.m6-turn-panel button:hover:not(:disabled) {background:var(--m6-accent-fill);border-color:var(--m6-accent)}
+.m6-turn-panel button:disabled {opacity:.6;cursor:default}
+.m6-turn-panel button:focus-visible {outline:2px solid var(--m6-accent);outline-offset:2px}
+
+/* ---------- Schmale Bögen ---------- */
+@container m6-bogen (max-width:700px) {
+  .m6-character-grid,.m6-management,.m6-npc-grid {grid-template-columns:1fr}
+  .m6-resources--three {grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .m6-identity {grid-template-columns:1fr 1fr}.m6-header {padding:22px 12px 12px}.m6-body {padding:12px}
+  .m6-sheet .m6-header input.m6-name {font-size:21px}.m6-fields {grid-template-columns:1fr}.m6-nav {gap:12px}
+}
+
+/* Nachtmodus: ganze Chatnachricht dunkel, sobald sie Midgard-6-Inhalt trägt (andere Nachrichten bleiben unberührt). */
+body.m6-night .chat-message:has(.m6-roll,.m6-damage-card,.m6-spell-result,.m6-extended,.m6-fate-audit,.m6-fate-actions,.m6-combat-result,.m6-resource-audit,.m6-injury-card,.m6-contest-state,.m6-destiny-card,.m6-feature-card),
+body.m6-auto.theme-dark .chat-message:has(.m6-roll,.m6-damage-card,.m6-spell-result,.m6-extended,.m6-fate-audit,.m6-fate-actions,.m6-combat-result,.m6-resource-audit,.m6-injury-card,.m6-contest-state,.m6-destiny-card,.m6-feature-card) {
+  background:linear-gradient(160deg,#1f2c2b,#161f1f);color:var(--m6-ink);border-color:var(--m6-accent-soft)}
+body.m6-night .chat-message:has(.m6-roll,.m6-damage-card,.m6-spell-result,.m6-extended,.m6-fate-audit,.m6-fate-actions) :is(.message-sender,.message-metadata,.flavor-text,h4),
+body.m6-auto.theme-dark .chat-message:has(.m6-roll,.m6-damage-card,.m6-spell-result,.m6-extended,.m6-fate-audit,.m6-fate-actions) :is(.message-sender,.message-metadata,.flavor-text,h4) {color:var(--m6-ink)}
+body.m6-night .chat-message:has(.m6-roll,.m6-damage-card,.m6-fate-audit) :is(.dice-formula,.dice-total),
+body.m6-auto.theme-dark .chat-message:has(.m6-roll,.m6-damage-card,.m6-fate-audit) :is(.dice-formula,.dice-total) {background:var(--m6-panel);color:var(--m6-ink);border-color:var(--m6-line);box-shadow:none}
+body.m6-night .chat-message:has(.m6-roll,.m6-damage-card,.m6-fate-audit) .dice-total,
+body.m6-auto.theme-dark .chat-message:has(.m6-roll,.m6-damage-card,.m6-fate-audit) .dice-total {color:var(--m6-accent);font-family:var(--m6-serif)}
+
+/* ---------- Schwere Verletzungen (Regelmodul, S. 195/197) ---------- */
+.m6-management-col {display:flex;flex-direction:column;gap:0;min-width:0}
+.m6-portrait {position:relative}
+.m6-injury-seal {position:absolute;right:-4px;bottom:-2px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--m6-bad);color:#fff;font:700 12px/22px var(--m6-sans);text-align:center;box-shadow:0 0 0 2px var(--m6-paper)}
+.m6-temp-badge {font:600 9px var(--m6-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--m6-bad);border:1px solid var(--m6-bad);border-radius:999px;padding:0 6px;vertical-align:2px}
+.m6-root .m6-item .m6-item-name.m6-injury-name {color:var(--m6-bad)}
+.m6-injuries {border-color:var(--m6-bad);background:var(--m6-bad-fill)}
+.m6-injuries h2 {color:var(--m6-bad)}
+.m6-injury {background:var(--m6-paper);border:1px solid var(--m6-line);border-left:4px solid var(--m6-bad);border-radius:4px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+.m6-injury-head {display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.m6-root .m6-injury-head .m6-item-name {font:700 15px var(--m6-serif);border:0;background:transparent;padding:0;color:var(--m6-ink)}
+.m6-injury-head small {color:var(--m6-muted)}
+.m6-injury-effects {display:flex;flex-wrap:wrap;gap:5px}
+.m6-chip {font-size:12px;border:1px solid var(--m6-line);border-radius:999px;padding:1px 9px;color:var(--m6-muted)}
+.m6-chip--bad {color:var(--m6-bad);border-color:var(--m6-bad);background:var(--m6-bad-fill)}
+.m6-heal {display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--m6-muted)}
+.m6-heal strong {color:var(--m6-ink)}
+.m6-heal-days {display:flex;gap:3px}
+.m6-heal-days span {flex:1;height:9px;border-radius:2px;background:var(--m6-line)}
+.m6-heal-days span.healed {background:var(--m6-teal)}
+.m6-fall {display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--m6-line);border-radius:4px;padding:8px 12px;background:var(--m6-paper)}
+.m6-fall small {display:block;color:var(--m6-muted);font-size:12px}
+.m6-fall.active {border-color:var(--m6-bad);border-style:solid}
+.m6-fall.active strong {color:var(--m6-bad)}
+.m6-injury-editor h3 {font:700 13px var(--m6-serif);color:var(--m6-accent);border:0;margin:12px 0 6px}
+.m6-injury-editor .m6-inline select {flex:1}
+.m6-injury-card>strong {font-family:var(--m6-serif)}
+
+/* ---------- Hintergrund: ProseMirror-Editoren ----------
+   Layout bleibt Foundry überlassen: <prose-mirror> ist eine Flex-Spalte mit absolut positioniertem
+   .editor-content. KEIN display setzen, keine Höhe außer der Variablen --min-height. "content-sized"
+   (Foundry-Klasse) lässt Anzeige und Editor mit dem Text wachsen. Unsere allgemeinen Knopf- und
+   Feldregeln werden innerhalb des Editors auf Foundrys Ebenen zurückgesetzt (revert-layer). */
+.m6-story-grid {display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.m6-story--appearance,.m6-story--history,.m6-story--relationships,.m6-story--origins,.m6-story--notes {grid-column:1/-1}
+.m6-sheet prose-mirror {
+  --min-height:4.5rem; --menu-background:var(--m6-panel-2); --dropdown-background:var(--m6-panel-2);
+  --color-control-hover:var(--m6-accent-fill); --color-form-label-hover:var(--m6-accent);
+  color:var(--m6-ink); background:var(--m6-field); border:1px solid var(--m6-field-line); border-radius:4px; padding:6px 10px}
+.m6-sheet prose-mirror.active {--min-height:12rem;border-color:var(--m6-accent)}
+.m6-root prose-mirror button,.m6-root prose-mirror button:hover,.m6-root prose-mirror button:focus-visible,.m6-root prose-mirror button:disabled,
+.m6-sheet prose-mirror :is(input,select,textarea) {all:revert-layer}
+.m6-sheet prose-mirror .editor-content,.m6-enriched {font:14px/1.55 var(--m6-sans);color:var(--m6-ink)}
+.m6-sheet prose-mirror .editor-content :is(h1,h2,h3,h4),.m6-enriched :is(h1,h2,h3,h4) {font-family:var(--m6-serif);color:var(--m6-accent);border:0}
+.m6-sheet prose-mirror .editor-content p:first-child,.m6-enriched p:first-child {margin-top:0}
+.m6-sheet prose-mirror .editor-content p:last-child,.m6-enriched p:last-child {margin-bottom:0}
+.m6-sheet prose-mirror a.content-link,.m6-enriched a.content-link {color:var(--m6-accent)}
+@container m6-bogen (max-width:700px) {.m6-story-grid {grid-template-columns:1fr}}
+.m6-contest-state {margin-top:8px;padding:9px;background:var(--m6-panel);color:var(--m6-ink);border:1px solid var(--m6-accent-soft);border-radius:6px;font:12px/1.45 var(--m6-sans)}
+.m6-contest-state p {margin:5px 0}
+.m6-contest-rolls {margin:2px 0 6px;padding-left:16px}
+.m6-contest-state button {height:auto;min-height:30px;width:100%;margin:4px 0;padding:5px 8px;background:var(--m6-field);color:var(--m6-accent);border:1px solid var(--m6-accent-soft);border-radius:999px;font:600 12px/1.35 var(--m6-sans)}
+
+/* ---------- Legenden & Schicksalsgaben (S. 152–163) ---------- */
+.m6-legend {display:grid;grid-template-columns:40px minmax(0,1fr) 150px;gap:10px;align-items:center;margin-bottom:8px}
+.m6-legend-medal {display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--m6-accent);color:var(--m6-accent);font:700 16px var(--m6-serif);background:var(--m6-field);box-shadow:var(--m6-glow)}
+.m6-sheet .m6-legend input:not([type=checkbox]) {border:0;border-bottom:1px solid var(--m6-field-line);border-radius:0;background:transparent;font:italic 15px var(--m6-serif)}
+.m6-gift-cat {font-weight:700;color:var(--m6-accent)}
+.m6-gift.used .m6-item-name {text-decoration:line-through;opacity:.6}
+.m6-draw {margin-top:10px}
+.m6-draw select {flex:1}
+.m6-destiny-card>strong {font-family:var(--m6-serif)}
+
+/* ---------- Besonderheiten von Nebenfiguren (S. 268, 270) ---------- */
+.m6-feature {padding:8px 0;border-top:1px solid var(--m6-line)}
+.m6-feature-head {display:flex;gap:10px;align-items:center;justify-content:space-between}
+.m6-root .m6-feature .m6-item-name {border:0;padding:0;min-height:0;background:transparent;text-align:left;font:700 14px var(--m6-serif);color:var(--m6-ink);overflow-wrap:anywhere}
+.m6-root .m6-feature .m6-item-name:hover {color:var(--m6-accent);background:transparent}
+.m6-feature-text {padding-top:2px;font-size:13px}
+.m6-morale {display:flex;flex-direction:column;gap:4px;margin-top:10px;padding-top:10px;border-top:1px solid var(--m6-line);font:700 12px var(--m6-serif);color:var(--m6-accent);text-transform:uppercase;letter-spacing:.04em}
+.m6-morale input {font:400 14px var(--m6-sans);text-transform:none;letter-spacing:0}
+.m6-feature-card h3 {margin:4px 0;font:700 16px var(--m6-serif);color:var(--m6-accent);border:0}
+
+/* ---------- Zahlenfeld mit −/+ (Würfeldialog: zusätzliche Vor-/Nachteile) ---------- */
+.m6-stepper {display:flex;align-items:stretch;gap:4px;min-width:0}
+.m6-roll-dialog .m6-roll-form .m6-stepper input {flex:1;min-width:0;width:auto;text-align:center}
+.m6-stepper button {flex:none;width:32px;min-height:0;padding:0;line-height:1;font-size:16px;font-weight:700}
+
+/* Mehr Inventaraktionen: Namen lesbar halten, Knöpfe in der rechten Hälfte umbrechen. */
+.m6-equipment-card .m6-item-actions {max-width:56%;flex-shrink:0}
+@media (max-width:640px) {.m6-equipment-card .m6-item {flex-wrap:wrap}.m6-equipment-card .m6-item-actions {max-width:100%;width:100%;justify-content:flex-start}}
