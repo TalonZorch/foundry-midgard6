@@ -68,7 +68,7 @@ Unter Systemeinstellungen „Regelmodul: Schwere Verletzungen (S. 195)“ einsch
 
 ## Veröffentlichung und Lizenz
 
-Inoffizielles Community-Projekt, keine Verbindung oder Freigabe durch Pegasus Spiele behauptet. Eigenständig erstellter Programmcode steht unter MIT-Lizenz, siehe `LICENSE`. Die Schriften Lora und Source Sans 3 stehen unter der SIL Open Font License (`assets/fonts/OFL-*.txt`). Diese Lizenz umfasst keine Rechte an Midgard, Damatu, Verlagsmarken oder fremden Inhalten. Vor Veröffentlichung Namen, Kennzeichnung und mitgelieferte Inhalte mit den maßgeblichen Bedingungen abgleichen.
+Inoffizielles Community-Projekt, keine Verbindung oder Freigabe durch Pegasus Spiele behauptet. Eigenständig erstellter Programmcode steht unter MIT-Lizenz, siehe `LICENSE`. Die Schriften Lora und Source Sans 3 stehen unter der SIL Open Font License (`assets/fonts/OFL-*.txt`). Diese Lizenz umfasst keine Rechte an Midgard, Damatu, Verlagsmarken oder fremden Inhalten. 
 
 
 ## Merkmalskataloge ab 0.2.0
