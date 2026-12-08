@@ -1,0 +1,15 @@
+{
+  "TYPES.Actor.character": "Spielfigur",
+  "TYPES.Actor.npc": "Nebenfigur",
+  "TYPES.Item.weapon": "Waffe",
+  "TYPES.Item.armor": "Rüstung",
+  "TYPES.Item.equipment": "Ausrüstung",
+  "TYPES.Item.spell": "Zauber",
+  "TYPES.Item.specialization": "Spezialisierung",
+  "TYPES.Item.boon": "Gunst",
+  "TYPES.Item.flaw": "Makel",
+  "TYPES.Item.destiny": "Schicksalsgabe",
+  "TYPES.Item.property": "Merkmal",
+  "TYPES.Item.catalog": "Katalogeintrag",
+  "TYPES.Item.feature": "Besonderheit"
+}

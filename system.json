@@ -1,0 +1,58 @@
+{
+  "id": "midgard6",
+  "title": "Midgard 6 – Community-System (Alpha)",
+  "description": "Inoffizieller technischer Prototyp für Midgard – Legenden von Damatu. Eigene Bögen, Erfolgswürfe, Ressourcenverwaltung und erweiterbare Merkmalskataloge.",
+  "version": "0.21.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Community-Projekt von Christian"
+    },
+    {
+      "name": "MrTheBino"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/midgard6.css"
+  ],
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc": {}
+    },
+    "Item": {
+      "weapon": {},
+      "armor": {},
+      "equipment": {},
+      "spell": {},
+      "specialization": {},
+      "boon": {},
+      "flaw": {},
+      "destiny": {},
+      "property": {},
+      "catalog": {},
+      "feature": {}
+    }
+  },
+  "primaryTokenAttribute": "lp",
+  "secondaryTokenAttribute": "ap",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "packs": []
+}
