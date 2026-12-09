@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / 'system.json').read_text())['version']
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'build' / 'releases'
 RUNTIME_DIRS = {'scripts', 'styles', 'templates', 'lang', 'assets', 'data', 'docs'}
-RUNTIME_FILES = {'system.json', 'README.md', 'LICENSE'}
-SOURCE_DIRS = RUNTIME_DIRS | {'tests', 'tools'}
-SOURCE_FILES = RUNTIME_FILES | {'package.json', 'package-lock.json'}
+RUNTIME_FILES = {'system.json', 'README.md', 'LICENSE', 'CONTRIBUTING.md'}
+SOURCE_DIRS = RUNTIME_DIRS | {'tests', 'tools', '.github'}
+SOURCE_FILES = RUNTIME_FILES | {'package.json', 'package-lock.json', '.gitignore'}
 FORBIDDEN = {'node_modules', 'build', '.git', '__pycache__', 'backup', 'backups'}
 
 
@@ -27,7 +27,7 @@ def package(source=False):
     with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in sorted(ROOT.rglob('*')):
             rel = path.relative_to(ROOT)
-            if not path.is_file() or path.is_symlink() or any(p in FORBIDDEN or p.startswith('.') for p in rel.parts):
+            if not path.is_file() or path.is_symlink() or any(p in FORBIDDEN or (p.startswith('.') and p not in {'.github', '.gitignore'}) for p in rel.parts):
                 continue
             if rel.parts[0] not in dirs and str(rel) not in files:
                 continue

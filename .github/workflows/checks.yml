@@ -1,0 +1,54 @@
+name: Tests und Release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests und Installationspaket
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      # Unit-Tests brauchen weder Foundry noch die Playwright-Entwicklungsabhängigkeit.
+      - run: npm test
+      - name: Manifest und Module prüfen
+        run: python3 tools/check-package.py
+      - name: Pakete bauen und prüfen
+        run: python3 tools/package.py
+
+  release:
+    name: Neue Version veröffentlichen
+    needs: checks
+    # Nur der geprüfte Hauptzweig des Originalprojekts darf veröffentlichen.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'TalonZorch/foundry-midgard6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: midgard6-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Releasepakete bauen
+        run: python3 tools/package.py
+      - name: Release veröffentlichen, wenn diese Version noch nicht existiert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: bash tools/release.sh

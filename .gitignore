@@ -1,0 +1,27 @@
+# Lokale Abhängigkeiten und erzeugte Pakete/Testberichte
+node_modules/
+build/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+*.log
+
+# Lokale Weltensicherungen und Zugangsdaten
+backup/
+backups/
+*.zip
+*.tar
+*.tar.gz
+.env
+.env.*
+!.env.example
+
+# Editor- und Betriebssystemdateien
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

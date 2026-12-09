@@ -54,5 +54,10 @@
     "distance": 1,
     "units": "m"
   },
-  "packs": []
+  "packs": [],
+  "url": "https://github.com/TalonZorch/foundry-midgard6",
+  "manifest": "https://github.com/TalonZorch/foundry-midgard6/releases/latest/download/system.json",
+  "download": "https://github.com/TalonZorch/foundry-midgard6/releases/download/v0.21.0/midgard6-0.21.0.zip",
+  "bugs": "https://github.com/TalonZorch/foundry-midgard6/issues",
+  "changelog": "https://github.com/TalonZorch/foundry-midgard6/blob/main/docs/CHANGELOG.md"
 }

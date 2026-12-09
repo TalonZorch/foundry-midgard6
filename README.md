@@ -12,7 +12,13 @@ Die Kompatibilitätsangabe ist kein Testnachweis. Die vorhandenen Foundry-Testbe
 4. Eine neue Testwelt mit diesem System erstellen und starten.
 5. Unter Figuren eine **Spielfigur** oder **Nebenfigur** erstellen.
 
-Es gibt noch keine öffentliche Manifest-URL und keine automatischen Updates. Der Quellcode ist vollständig im Paket enthalten.
+Alternativ nach Veröffentlichung des ersten GitHub-Releases in Foundry unter **Spielsysteme → System installieren → Manifest-URL** diese Adresse eintragen:
+
+`https://github.com/TalonZorch/foundry-midgard6/releases/latest/download/system.json`
+
+Die Adresse ermöglicht Installation und Updates aus freigegebenen GitHub-Releases. Der Entwicklungsstand auf `main` wird dabei nicht unmittelbar verteilt. Der Quellcode ist vollständig im Paket enthalten. GitHub-Quellarchive über „Code → Download ZIP“ sind keine fertig gepackten Foundry-Installationsarchive.
+
+Fehler und Wünsche bitte als [Issue](https://github.com/TalonZorch/foundry-midgard6/issues) melden. Hinweise zur Mitarbeit und zu Releases: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Enthalten
 
